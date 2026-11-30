@@ -1,4 +1,4 @@
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
 import { build } from "esbuild";
 
 import { resolve } from "node:path";
@@ -16,6 +16,10 @@ const client = await build({
   write: false,
   define: { "process.env.NODE_ENV": '"production"' },
 });
+// Vercel serves the browser assets from a static output directory.
+await cp("public", "dist/client", { recursive: true });
+await writeFile("dist/client/app.js", client.outputFiles[0].contents);
+
 const pages = { "/app.js": ["text/javascript", client.outputFiles[0].text] };
 for (const [name, mime] of Object.entries({
   "index.html": "text/html",

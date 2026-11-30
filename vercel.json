@@ -1,0 +1,8 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist/client",
+  "rewrites": [
+    { "source": "/courses/:path*", "destination": "/index.html" },
+    { "source": "/bug-bounty", "destination": "/index.html" }
+  ]
+}

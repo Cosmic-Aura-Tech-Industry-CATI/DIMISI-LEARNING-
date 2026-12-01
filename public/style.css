@@ -95,3 +95,6 @@ body:not(.catalog-home){background:radial-gradient(#3c28151a .65px,transparent .
 .report-art{position:relative;padding:28px 21px;width:118px;height:143px;background:#ffdfac;border:3px solid #1d1721;transform:rotate(-11deg);box-shadow:9px 8px #ef734e,12px 11px #1d1721}
 .report-art i{display:block;height:5px;background:#483343;margin:10px 0}.report-art i:nth-child(2){width:74%}.report-art i:nth-child(3){width:56%}.report-art b{position:absolute;right:-22px;bottom:-10px;border:3px solid #281a25;background:#ff7045;border-radius:50%;width:57px;height:57px;display:grid;place-items:center;color:#281a25;font-size:34px}
 @media(max-width:750px){.bounty-art{min-height:0;aspect-ratio:2/1;border:0;border-bottom:2px solid var(--ink)}.report-art{scale:.78}}
+
+.catalog-course.library-card{grid-template-columns:1fr;border-left:6px solid var(--accent,#f87936)}
+.drive-frame{display:block;border:0;width:100%;height:min(60vh,32rem)}.video-stage>.drive-frame{position:absolute;inset:0;height:100%}

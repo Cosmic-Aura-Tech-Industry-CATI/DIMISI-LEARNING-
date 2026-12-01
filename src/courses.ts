@@ -1,7 +1,9 @@
 import cyber from "./data/cybersecurity.json";
 import bounty from "./data/bounty.json";
 
-export type CourseId = "cybersecurity" | "bug-bounty";
+import library from "./data/library.json";
+
+export type CourseId = string;
 export type View = "path" | "milestones" | "resources";
 export const titles: Record<View, string> = {
   path: "Learning path",
@@ -72,7 +74,7 @@ function course(
   };
 }
 export type Course = ReturnType<typeof course>;
-export const courses = {
+export const courses: Record<string, Course> = {
   cybersecurity: course(
     "cybersecurity",
     "Cybersecurity",
@@ -86,4 +88,11 @@ export const courses = {
     "Learn how bug bounty programs work, interpret web security risks, and write a clear vulnerability report.",
     bounty,
   ),
+  ...Object.fromEntries(library.map(entry => [
+    entry.id, course(entry.id, entry.name, entry.category, entry.tracks),
+  ])),
 };
+
+export const libraryFiles = new Set(library.flatMap(c => c.tracks.flatMap(t =>
+  t.sections.flatMap(s => s.files.map(([id]) => id))
+)));

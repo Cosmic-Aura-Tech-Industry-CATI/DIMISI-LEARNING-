@@ -1,6 +1,20 @@
 import type { Course, Section, LessonFile } from "./courses";
+import { libraryFiles } from "./courses";
 import { progress } from "./progress";
 import { sceneTransition } from "./motion";
+function previewFrame(id: string, title: string) {
+  const frame = document.createElement("iframe");
+  frame.src = "https://drive.google.com/file/d/" + encodeURIComponent(id) + "/preview";
+  frame.title = title;
+  frame.className = "drive-frame";
+  frame.allowFullscreen = true;
+  return frame;
+}
+
+function downloadUrl(id: string) {
+  return "https://drive.usercontent.google.com/download?export=download&confirm=t&id=" + encodeURIComponent(id);
+}
+
 export function listFiles(
   container: HTMLElement,
   files: readonly LessonFile[],
@@ -17,7 +31,7 @@ export function listFiles(
     const base = "/lesson-files/" + id;
     row.querySelector("b")!.textContent = name.split(".").pop()!.toUpperCase();
     row.querySelector(".filename")!.textContent = name;
-    download.href = base + "/download";
+    download.href = libraryFiles.has(id) ? downloadUrl(id) : base + "/download";
     download.download = name;
     download.setAttribute("aria-label", "Download " + name);
     button.setAttribute("aria-label", "Preview " + name);
@@ -35,6 +49,14 @@ export function listFiles(
       button.setAttribute("aria-expanded", "true");
       button.textContent = "Close preview";
       if (preview.childNodes.length) return;
+      if (libraryFiles.has(id)) {
+        if (/\.(rar|zip)$/i.test(name)) {
+          preview.textContent = "Download this archive to open its contents.";
+        } else {
+          preview.append(previewFrame(id, name));
+        }
+        return;
+      }
       const text = document.createElement("pre");
       text.textContent = "Loading preview…";
       preview.append(text);
@@ -159,7 +181,6 @@ export function mountPlayer(
     loader.textContent = "Loading video";
     find(".feedback").replaceChildren();
     const v = document.createElement("video");
-    v.crossOrigin = "anonymous";
     v.controls = true;
     v.playsInline = true;
     v.preload = "metadata";
@@ -255,18 +276,19 @@ export function mountPlayer(
         stage.append(zone);
       }
     };
-    v.onerror = () => {
+    const useEmbeddedPlayer = () => {
       if (!current()) return;
-      loader.hidden = true;
-      const retry = document.createElement("button");
-      retry.textContent = "Retry video";
-      retry.onclick = loadMedia;
-      find(".feedback").replaceChildren(
-        "Video temporarily unavailable. ",
-        retry,
-      );
+      flush();
+      v.pause();
+      stage.replaceChildren(previewFrame(clip.id, clip.title));
+      find(".feedback").replaceChildren();
     };
-    v.src = "/media/" + clip.id;
+    v.onerror = useEmbeddedPlayer;
+    const fallback = document.createElement("button");
+    fallback.textContent = "Use embedded player";
+    fallback.onclick = useEmbeddedPlayer;
+    find(".feedback").append(fallback);
+    v.src = downloadUrl(clip.id);
     stage.append(v, loader);
   }
   function paintPlaylist() {

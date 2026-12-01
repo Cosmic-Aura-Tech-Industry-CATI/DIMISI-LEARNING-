@@ -1,4 +1,4 @@
-import { cp, mkdir, readFile, writeFile } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { build } from "esbuild";
 
 import { resolve } from "node:path";
@@ -31,6 +31,9 @@ for (const [name, mime] of Object.entries({
     mime,
     await readFile("public/" + name, mime === "image/webp" ? "base64" : "utf8"),
   ];
+}
+for (const file of await readdir("public/covers")) {
+  pages["/covers/" + file] = ["image/webp", await readFile("public/covers/" + file, "base64")];
 }
 pages["/"] = pages["/index.html"];
 const cyber = JSON.parse(await readFile(resolve(catalogDir,"cybersecurity.json"), "utf8"));

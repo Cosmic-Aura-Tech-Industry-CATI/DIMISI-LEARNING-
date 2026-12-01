@@ -20,41 +20,34 @@ export function Catalog() {
           const store = progress(course),
             done = store.completed(),
             total = course.sections.length;
-          const bounty = course.id === "bug-bounty";
           return (
             <li key={course.id}>
               <CourseLink
                 id={course.id}
                 view="path"
-                className={"catalog-course" + (bounty ? " bounty-card" : "")}
+                className="catalog-course"
                 label={"Open " + course.name + " course"}
               >
-                {bounty ? (
+                {course.id === "bug-bounty" ? (
                   <div className="bounty-art" aria-hidden="true">
-                    <div className="report-art">
-                      <i />
-                      <i />
-                      <i />
-                      <b>✓</b>
-                    </div>
+                    <div className="report-art"><i /><i /><i /><b>✓</b></div>
                   </div>
-                ) : (
-                  <div className="cover-art">
-                    <img
-                      src="/cybersecurity.webp"
-                      alt="An illustrated rooftop courier overlooking a city beneath a vermilion sun"
-                      fetchPriority="high"
-                    />
-                  </div>
-                )}
+                ) : <div className="cover-art">
+                  <img
+                    src={course.id === "cybersecurity" ? "/cybersecurity.webp" : "/covers/" + course.id + ".webp"}
+                    alt=""
+                    loading={course.id === "cybersecurity" ? "eager" : "lazy"}
+                  />
+                </div>}
                 <div className="course-copy">
-                  <div className="course-format">VIDEO COURSE</div>
+                  <div className="course-format">{course.videoCount ? "VIDEO COURSE" : "COURSE FILES"}</div>
                   <h2>{course.name}</h2>
                   <p>{course.description}</p>
                   <div className="course-meta">
                     <span>{course.tracks.length} tracks</span>
                     <span>{total} sections</span>
                     <span>{course.videoCount} videos</span>
+                    <span>{course.sections.reduce((n, section) => n + section.files.length, course.shared.length)} files</span>
                   </div>
                   <div className="course-progress">
                     <div>

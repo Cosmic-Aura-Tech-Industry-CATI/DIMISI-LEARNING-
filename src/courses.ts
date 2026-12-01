@@ -11,6 +11,7 @@ export const titles: Record<View, string> = {
   resources: "Course resources",
 };
 export interface Video {
+  unavailable?: boolean;
   id: string;
   title: string;
 }
@@ -25,6 +26,7 @@ interface TrackData {
   }[];
 }
 export interface Section {
+  unavailableVideos: Video[];
   title: string;
   goal: string;
   t: number;
@@ -57,7 +59,8 @@ function course(
         i,
         index: index++,
         key: t + "-" + (i + 1),
-        videos: s.videos,
+        unavailableVideos: s.videos.filter(video => video.unavailable),
+        videos: s.videos.filter(video => !video.unavailable),
         files: files(s.files),
       }),
     ),

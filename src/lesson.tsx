@@ -73,6 +73,11 @@ export function Lesson({
           TRACK 0{section.t + 1} · SECTION {section.i + 1}
         </p>
         <h2>{section.title}</h2>
+        {section.unavailableVideos.map(video => (
+          <p className="note" key={video.id}>
+            Video {video.title} is awaiting a replacement recording. You can continue with the other lessons.
+          </p>
+        ))}
         <div id="sectionMedia" ref={screen} />
         <section className="checkpoint" aria-live="polite">
           <h3>Learning checkpoint</h3>

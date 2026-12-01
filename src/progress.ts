@@ -6,7 +6,7 @@ class Progress {
   private prefix: string;
   readonly sequenceKey: string;
   constructor(private course: Course) {
-    const suffix = course.id === "bug-bounty" ? "-bounty-v1" : "-v1";
+    const suffix = course.id === "cybersecurity" ? "-v1" : course.id === "bug-bounty" ? "-bounty-v1" : "-" + course.id + "-v1";
     this.prefix = "cipher-academy-playback" + suffix + ":";
     this.sequenceKey = "cipher-academy-sequence" + suffix;
   }
@@ -81,7 +81,7 @@ class Progress {
     const last = sections.find(
       (s) =>
         s.key === this.lastSection() &&
-        s.index <= completed &&
+        s.index === completed &&
         s.videos.some((c) => !this.record(c.id).done),
     );
     return last ?? sections[Math.min(completed, sections.length - 1)];

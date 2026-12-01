@@ -5,7 +5,7 @@ export default {
   async fetch(request: Request) {
     const pathname = new URL(request.url).pathname;
     const path =
-      /^\/courses\/(cybersecurity|bug-bounty)\/(path|milestones|resources)\/?$/.test(
+      /^\/courses\/[a-z0-9-]+\/(path|milestones|resources)\/?$/.test(
         pathname,
       ) || ["/bug-bounty", "/bug-bounty/"].includes(pathname)
         ? "/"

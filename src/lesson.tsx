@@ -100,11 +100,6 @@ export function Lesson({
                 </CourseLink>
               )}
             </>
-          ) : section.videos.length ? (
-            <p className="auto-note">
-              Progress saves as you watch. Finish each video to unlock the next
-              section.
-            </p>
           ) : (
             <button id="complete" className="btn" onClick={onComplete}>
               Mark section complete
